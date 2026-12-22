@@ -671,6 +671,193 @@
             0% { transform: scale(1) translate(0, 0); opacity: 1; }
             100% { transform: scale(0) translate(var(--tx), var(--ty)); opacity: 0; }
         }
+
+        /* --- 3-PHOTO MEMORY SCRAPBOOK GALLERY --- */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(16px, 4vw, 28px);
+            margin-top: clamp(20px, 5vw, 36px);
+            perspective: 1200px;
+        }
+        @media (max-width: 500px) {
+            .memory-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+        }
+        .memory-card {
+            background: linear-gradient(145deg, rgba(157, 23, 77, 0.32), rgba(28, 8, 19, 0.84));
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: clamp(10px, 2.5vw, 16px);
+            padding-bottom: clamp(16px, 3.5vw, 22px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65), 0 5px 15px rgba(0, 0, 0, 0.35);
+            transition: all 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 15px;
+            background: rgba(249, 141, 179, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            z-index: 5;
+            transition: opacity 0.3s;
+        }
+        .memory-card:hover::before { opacity: 0.6; }
+        .memory-card:nth-child(1) { transform: rotate(-3deg) translateY(0); }
+        .memory-card:nth-child(2) { transform: rotate(2.5deg) translateY(8px); }
+        .memory-card:nth-child(3) {
+            transform: rotate(0.8deg) translateY(10px);
+            grid-column: 1 / -1;
+            width: clamp(245px, 86%, 400px);
+            margin: 0 auto;
+        }
+        .memory-card:hover {
+            transform: rotate(0deg) translateY(-10px) scale(1.04) !important;
+            border-color: var(--rose);
+            box-shadow: 0 25px 50px rgba(225, 29, 116, 0.38), 0 0 20px rgba(249, 141, 179, 0.24);
+            z-index: 10;
+        }
+        .memory-img-wrapper {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            background-color: var(--bg2);
+        }
+        .memory-card:nth-child(3) .memory-img-wrapper {
+            aspect-ratio: 4 / 3;
+        }
+        .memory-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), filter 0.6s;
+        }
+        .memory-card:hover .memory-img {
+            transform: scale(1.08);
+            filter: brightness(1.04) saturate(1.06);
+        }
+        .memory-caption {
+            margin-top: clamp(10px, 2.5vw, 14px);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(13px, 3.2vw, 16px);
+            font-weight: 500;
+            font-style: italic;
+            color: var(--rose);
+            text-align: center;
+            letter-spacing: 0.4px;
+            line-height: 1.4;
+        }
+        .photo-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(48, 11, 28, 0.86);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 4px 9px;
+            font-size: 11px;
+            color: var(--rose);
+            opacity: 0;
+            transform: translateY(6px);
+            transition: all 0.35s ease;
+            pointer-events: none;
+        }
+        .memory-card:hover .photo-badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- LIGHTBOX MODAL --- */
+        #photo-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 4, 12, 0.92);
+            backdrop-filter: blur(16px);
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 20px;
+        }
+        #photo-lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 86vh;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(249, 141, 179, 0.32);
+            transform: scale(0.85);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: #2c0919;
+            padding: 8px;
+        }
+        #photo-lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+        .lightbox-img {
+            max-width: 100%;
+            max-height: calc(85vh - 64px);
+            display: block;
+            border-radius: 14px;
+            object-fit: contain;
+        }
+        .lightbox-caption {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--text);
+            text-align: center;
+            padding: 10px 8px 4px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(26, 6, 15, 0.78);
+            border: 1px solid rgba(249, 141, 179, 0.38);
+            border-radius: 50%;
+            font-size: 22px;
+            color: #fdf4f6;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s, background 0.25s;
+            z-index: 10;
+        }
+        .lightbox-close:hover {
+            transform: scale(1.15) rotate(90deg);
+            background: var(--rose);
+            color: #1a060d;
+        }
     </style>
 </head>
 
@@ -771,6 +958,34 @@
             </section>
 
             <section class="section reveal">
+                <span class="eyebrow">KENANGAN BERHARGA</span>
+                <h2 class="section-title">Momen Indah<br>Bersama Mami 🩷</h2>
+                <div class="memory-grid">
+                    <div class="memory-card" onclick="openLightbox('foto1.webp?v=1', 'Momen hangat bareng Mami yang paling Rama kangenin 🩷')">
+                        <div class="memory-img-wrapper">
+                            <img src="foto1.webp?v=1" alt="Rama dan Mami" class="memory-img" style="object-position: center 35%;" loading="lazy">
+                            <span class="photo-badge">ketuk ✦</span>
+                        </div>
+                        <p class="memory-caption">Momen hangat bareng Mami yang paling Rama kangenin 🩷</p>
+                    </div>
+                    <div class="memory-card" onclick="openLightbox('foto2.webp?v=1', 'Mami tersayang, ibu terbaik sepanjang masa ✨')">
+                        <div class="memory-img-wrapper">
+                            <img src="foto2.webp?v=1" alt="Mami Tersayang" class="memory-img" style="object-position: center 35%;" loading="lazy">
+                            <span class="photo-badge">ketuk ✦</span>
+                        </div>
+                        <p class="memory-caption">Mami tersayang, ibu terbaik sepanjang masa ✨</p>
+                    </div>
+                    <div class="memory-card" onclick="openLightbox('foto3.webp?v=1', 'Senyum bahagia kita di pantai — semoga cepat kumpul lagi ya Mi 🌊💛')">
+                        <div class="memory-img-wrapper">
+                            <img src="foto3.webp?v=1" alt="Rama dan Mami di Pantai" class="memory-img" style="object-position: center 35%;" loading="lazy">
+                            <span class="photo-badge">ketuk ✦</span>
+                        </div>
+                        <p class="memory-caption">Senyum bahagia kita di pantai — semoga cepat kumpul lagi ya Mi 🌊💛</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section reveal">
                 <span class="eyebrow">SURAT DARI HATI RAMA</span>
                 <h2 class="section-title">A Letter<br>For Mami</h2>
 
@@ -807,6 +1022,14 @@
         <footer class="site-footer">
             dibuat dengan penuh rindu dari rama untuk mami · 22 desember 2026
         </footer>
+    </div>
+
+    <div id="photo-lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeLightbox()" aria-label="Tutup">&times;</button>
+            <img id="lightbox-img" class="lightbox-img" src="" alt="Kenangan Bersama Mami">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
     </div>
 
     <script>
@@ -1077,6 +1300,25 @@
                 card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
                 card.style.transition = 'transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)';
             });
+        });
+
+        /* -- PHOTO LIGHTBOX -- */
+        const photoLightbox = document.getElementById('photo-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        function openLightbox(src, caption) {
+            lightboxImg.src = src;
+            lightboxCaption.textContent = caption || '';
+            photoLightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            photoLightbox.classList.remove('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
         });
     </script>
 </body>
