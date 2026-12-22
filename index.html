@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google" content="notranslate" />
+  <meta name="theme-color" content="#7a2e43" />
+  <title>Spesial Hari Ibu · Untuk Mami dari Rama · 22 Desember 2026</title>
+  <meta name="description" content="Sebuah surat kecil penuh rindu dan cinta untuk Mami tersayang dari Rama di Hari Ibu, 22 Desember 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+
+  <audio id="bgm" src="lagu1.mp3?v=1" preload="auto" loop playsinline webkit-playsinline></audio>
+
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+
+  <!-- ============ OPENING ============ -->
+  <section class="opening" id="opening">
+    <p class="op-eyebrow">Spesial Hari Ibu · 22 Desember 2026</p>
+    <h1 class="op-title">Untuk Mami<br/><span>Tersayang</span></h1>
+    <button class="envelope" id="envelopeBtn" aria-label="Buka surat untuk Mami">
+      <span class="env-body"></span>
+      <span class="env-flap"></span>
+      <span class="env-letter"><i>♡</i></span>
+      <span class="env-seal">❀</span>
+    </button>
+    <p class="op-hint">ketuk amplop untuk membuka</p>
+  </section>
+
+  <!-- ============ MUSIC PILL ============ -->
+  <button class="music-pill hidden" id="musicPill" type="button" aria-label="Putar atau jeda musik">
+    <span class="bars"><i></i><i></i><i></i></span>
+    <span class="music-title" id="musicTitle">Ibu — Iwan Fals</span>
+  </button>
+
+  <main id="main" class="hidden">
+
+    <!-- HERO -->
+    <section class="hero reveal">
+      <div class="hero-frame">
+        <div class="hero-photo" id="heroPhoto"></div>
+        <span class="hero-flower f1">🌷</span>
+        <span class="hero-flower f2">🌸</span>
+        <span class="hero-flower f3">🌼</span>
+      </div>
+      <p class="eyebrow">Spesial Hari Ibu · 22 Desember 2026</p>
+      <h2 class="hero-name" id="heroName">Mami</h2>
+      <p class="hero-sub" id="heroSub">Walau terpisah jarak antar negara, doa dan rindu Rama selalu dekat untuk Mami</p>
+      <span class="divider">✦ ❀ ✦</span>
+      <p class="scroll-cue">gulir ke bawah<br/>⌄</p>
+    </section>
+
+    <!-- LETTER -->
+    <section class="section reveal">
+      <p class="sec-eyebrow">— dari hati yang paling dalam —</p>
+      <h3 class="sec-title">Surat Untuk Mami</h3>
+      <article class="letter">
+        <span class="letter-stamp">22 · 12</span>
+        <p class="letter-greet" id="letterGreet">Mami tersayang,</p>
+        <div class="letter-body" id="letterBody"></div>
+        <p class="letter-sign" id="letterSign">dengan cinta &amp; rindu, Rama</p>
+      </article>
+    </section>
+
+    <!-- REASONS (flip cards) -->
+    <section class="section reveal">
+      <p class="sec-eyebrow">— ketuk setiap kartu —</p>
+      <h3 class="sec-title">Alasan Rama Bersyukur Punya Mami</h3>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- BOUQUET -->
+    <section class="section reveal">
+      <p class="sec-eyebrow">— hadiah kecil dari jauh —</p>
+      <h3 class="sec-title">Buket Bunga Untuk Mami</h3>
+      <div class="bouquet" id="bouquet"></div>
+      <div class="bouquet-msg" id="bouquetMsg">ketuk setiap bunga ✿</div>
+    </section>
+
+    <!-- PROMISES -->
+    <section class="section reveal">
+      <p class="sec-eyebrow">— janji Rama —</p>
+      <h3 class="sec-title">Untuk Mami, Rama Berjanji</h3>
+      <ul class="promises" id="promises"></ul>
+    </section>
+
+    <!-- FINAL -->
+    <section class="section final reveal">
+      <div class="big-heart" id="bigHeart" role="button" aria-label="Kirim pelukan untuk Mami">♥</div>
+      <p class="final-hint">ketuk hatinya untuk mengirim pelukan dari jauh</p>
+      <h3 class="final-title">I Miss You, <span id="finalName">Mami</span></h3>
+      <p class="final-text" id="finalText"></p>
+      <p class="hug-count" id="hugCount"></p>
+      <p class="signoff">Spesial Hari Ibu / Mother's Day · 22 Desember 2026</p>
+    </section>
+
+  </main>
+
+  <div class="burst" id="burst" aria-hidden="true"></div>
+
+  <script src="script.js?v=1"></script>
+</body>
+</html>
